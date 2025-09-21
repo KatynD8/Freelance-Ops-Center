@@ -1,0 +1,169 @@
+/* Widgets (Sticky notes + Streamdeck) */
+.widget-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 2px 6px;
+  h3 {
+    margin: 0;
+  }
+}
+.btn.tiny {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+/* ---- Sticky notes ---- */
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  min-height: 60px;
+}
+@media (min-width: 1200px) {
+  .notes-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.notes-grid.empty {
+  color: #a6add3;
+  font-size: 13px;
+}
+
+.note {
+  position: relative;
+  padding: 10px;
+  border-radius: 10px;
+  min-height: 70px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  color: #0b0f12;
+  white-space: pre-wrap;
+  word-wrap: anywhere;
+  cursor: text;
+}
+.note.yellow {
+  background: #fff2a8;
+}
+.note.blue {
+  background: #cfe0ff;
+}
+.note.green {
+  background: #c9f5e3;
+}
+.note.pink {
+  background: #ffd2e8;
+}
+
+.note .tools {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  display: flex;
+  gap: 6px;
+}
+.note .icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.08);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #233;
+  cursor: pointer;
+}
+.note .icon:hover {
+  filter: brightness(0.95);
+}
+
+/* zone d’ajout */
+.note-add {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.note-add textarea {
+  width: 100%;
+  border-radius: 10px;
+  padding: 10px;
+  resize: vertical;
+  min-height: 56px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #23263a;
+  color: #e7e9f5;
+}
+.note-add .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.colors {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  background: #fff2a8;
+}
+.swatch[data-color="blue"] {
+  background: #cfe0ff;
+}
+.swatch[data-color="green"] {
+  background: #c9f5e3;
+}
+.swatch[data-color="pink"] {
+  background: #ffd2e8;
+}
+.swatch.selected {
+  outline: 2px solid #5b7cfa;
+}
+
+/* ---- Streamdeck ---- */
+.deck-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (min-width: 1200px) {
+  .deck-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.deck-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #23263a;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  text-align: center;
+  min-height: 84px;
+  transition: transform 0.12s, filter 0.12s;
+}
+.deck-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+.deck-btn .ico {
+  font-size: 22px;
+  line-height: 1;
+}
+.deck-btn .lbl {
+  font-size: 12px;
+  color: #cbd0ea;
+}

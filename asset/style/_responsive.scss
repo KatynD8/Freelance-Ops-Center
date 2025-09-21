@@ -1,0 +1,9 @@
+@media (max-width: 980px) {
+  .view-switch {
+    display: none;
+  }
+  .cal-controls {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}

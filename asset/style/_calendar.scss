@@ -1,0 +1,222 @@
+/* Contrôles */
+.calendar {
+  position: relative;
+}
+.calendar .card-body {
+  padding: 12px;
+  max-height: 56vh;
+  overflow: auto;
+}
+.cal-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+}
+.cal-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.date-label {
+  font-weight: 700;
+}
+.view-switch {
+  display: inline-flex;
+  background: #23263a;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.view-switch button {
+  border: 0;
+  background: transparent;
+  padding: 8px 12px;
+  color: #e7e9f5;
+  cursor: pointer;
+}
+.view-switch .active {
+  background: #5b7cfa;
+}
+
+/* --- Semaine (flex stable) --- */
+#calHead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #0f1221;
+  display: flex;
+  gap: 6px;
+  padding: 6px 10px;
+  color: #a6add3;
+  font-size: 12px;
+}
+#calHead > div {
+  min-width: 0;
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 0;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  background: #171a2b;
+}
+#calHead > div:first-child {
+  flex: 0 0 56px;
+}
+#calHead .today {
+  box-shadow: inset 0 0 0 2px rgba(111, 135, 250, 0.35);
+}
+
+.cal-week-grid {
+  display: block;
+  width: 100%;
+}
+.cal-week-grid .time-grid {
+  display: flex;
+  gap: 6px;
+  padding: 6px 10px;
+  width: 100%;
+}
+
+.gutter {
+  flex: 0 0 56px;
+  background: #171a2b;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.gutter .hour {
+  height: 48px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  color: #a6add3;
+  font-size: 12px;
+  padding-left: 8px;
+  display: flex;
+  align-items: flex-start;
+}
+.gutter .hour:first-child {
+  border-top: none;
+}
+
+.day-col {
+  position: relative;
+  min-width: 0;
+  flex: 1 1 0;
+  background: #171a2b;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.day-col .slot {
+  height: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.day-col .slot:nth-child(odd) {
+  border-top-style: dashed;
+}
+.day-col .slot:first-child {
+  border-top: none;
+}
+
+.event-block {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  border-radius: 10px;
+  padding: 6px 8px;
+  font-size: 12px;
+  line-height: 1.25;
+  color: #0b0f12;
+  background: #70e1b8;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.event-block[data-color="blue"] {
+  background: #6aa8ff;
+}
+.event-block[data-color="orange"] {
+  background: #f7b267;
+}
+.event-block[data-color="green"] {
+  background: #70e1b8;
+}
+.event-block[data-color="pink"] {
+  background: #ff9ec7;
+}
+
+/* --- Mois --- */
+.cal-month-head {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  padding: 6px 10px;
+  color: #a6add3;
+  font-size: 12px;
+}
+.cal-month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  padding: 6px 10px;
+}
+.day-cell {
+  min-height: 120px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  display: flex;
+  flex-direction: column;
+}
+.day-cell .day-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 6px 8px;
+}
+.day-cell .day-num {
+  font-weight: 700;
+  color: #e7e9f5;
+  position: relative;
+}
+.day-cell .day-num.today::after {
+  content: "";
+  position: absolute;
+  inset: -5px -6px -4px -6px;
+  border-radius: 10px;
+  border: 2px solid rgba(111, 135, 250, 0.35);
+}
+.day-cell .events {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 8px 10px;
+  overflow: auto;
+}
+.day-cell .event-pill {
+  border-radius: 9999px;
+  padding: 6px 8px;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #0b0f12;
+  background: #70e1b8;
+}
+.day-cell .event-pill[data-color="blue"] {
+  background: #6aa8ff;
+}
+.day-cell .event-pill[data-color="orange"] {
+  background: #f7b267;
+}
+.day-cell .event-pill[data-color="green"] {
+  background: #70e1b8;
+}
+.day-cell .event-pill[data-color="pink"] {
+  background: #ff9ec7;
+}

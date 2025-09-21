@@ -1,0 +1,55 @@
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0)
+  );
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.topbar .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+.topbar .brand .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: #70e1b8;
+  box-shadow: 0 0 14px #70e1b8;
+}
+.topbar .actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.iconbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #171a2b;
+}
+.iconbtn:hover {
+  transform: translateY(-1px);
+  background: #23263a;
+}
+.iconbtn svg {
+  width: 18px;
+  height: 18px;
+  opacity: 0.9;
+}

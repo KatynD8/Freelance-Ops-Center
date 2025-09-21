@@ -1,0 +1,130 @@
+.kanban .card-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+}
+.section-header h3 {
+  margin: 0;
+}
+
+/* Légende */
+.kanban-legend {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 0 10px;
+  flex-wrap: wrap;
+}
+.kanban-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #a6add3;
+  padding: 4px 8px;
+  background: #23263a;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 9999px;
+}
+.kanban-legend span::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: #6aa8ff;
+}
+.kanban-legend span[data-color="orange"]::before {
+  background: #f7b267;
+}
+.kanban-legend span[data-color="green"]::before {
+  background: #70e1b8;
+}
+.kanban-legend span[data-color="pink"]::before {
+  background: #ff9ec7;
+}
+
+/* Colonnes */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 10px;
+  height: 34vh;
+}
+.col {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.col h4 {
+  margin: 0 0 8px;
+  color: #a6add3;
+}
+.col.drag-over {
+  outline: 2px dashed #5b7cfa;
+  outline-offset: 4px;
+}
+.stack {
+  overflow: auto;
+  min-height: 0;
+}
+
+/* Cartes */
+.task {
+  background: #23263a;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 8px;
+  cursor: grab;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.task::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  bottom: -1px;
+  width: 6px;
+  border-radius: 10px 0 0 10px;
+  background: #6aa8ff;
+}
+.task[data-color="orange"]::before {
+  background: #f7b267;
+}
+.task[data-color="green"]::before {
+  background: #70e1b8;
+}
+.task[data-color="pink"]::before {
+  background: #ff9ec7;
+}
+
+.task .row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+}
+.task .meta {
+  font-size: 12px;
+  color: #a6add3;
+}
+.task .tiny-btn {
+  padding: 4px 8px;
+  border-radius: 8px;
+}

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>My Dashboard</title>
+    <link rel="stylesheet" href="./asset/style/main.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="brand">
+          <span class="dot" aria-hidden="true"></span>
+          My Dashboard
+        </div>
+        <div class="actions">
+          <button
+            id="resetDemo"
+            class="iconbtn"
+            title="Reset demo"
+            aria-label="Réinitialiser la démo"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+          </button>
+          <button class="iconbtn" title="Mail" aria-label="Ouvrir mail">
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M4 4h16v16H4z" />
+              <path d="M22 6 12 13 2 6" />
+            </svg>
+          </button>
+          <button class="iconbtn" title="LinkedIn" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path
+                d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8h4V24h-4V8zm7.5 0h3.8v2.2h.1c.5-1 1.8-2.2 3.8-2.2 4.1 0 4.8 2.7 4.8 6.2V24h-4v-7.2c0-1.7 0-3.9-2.4-3.9s-2.8 1.8-2.8 3.8V24h-4V8z"
+              />
+            </svg>
+          </button>
+          <button class="iconbtn" title="WhatsApp" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path
+                d="M20.5 3.5A11.5 11.5 0 0 0 3.4 18.8L2 22l3.4-1.3A11.5 11.5 0 1 0 20.5 3.5zm-8.9 18.1a9.6 9.6 0 0 1-4.9-1.3l-.3-.2-2.9 1.1.9-3-.2-.3a9.7 9.7 0 1 1 7.4 3.7zm5.6-7.2c-.3-.1-1.9-1-2.2-1.1s-.5-.1-.7.1-.8 1-.9 1.1-.3.2-.6.1a7.9 7.9 0 0 1-2.3-1.4 8.3 8.3 0 0 1-1.5-1.9c-.2-.3 0-.4.1-.6l.4-.5c.1-.1.2-.3.2-.5s0-.3-.1-.5c-.1-.1-.7-1.7-.9-2.3s-.5-.5-.7-.5h-.6c-.2 0-.5.1-.7.3s-1 1-1 2.5 1.1 2.9 1.3 3.1.2.3.5.6a9.8 9.8 0 0 0 3.4 2.3 3.9 3.9 0 0 0 1.8.4c.6 0 1.2-.2 1.3-.6s.4-.9.4-1c.1-.2.3-.3.6-.2l2.1 1c.2.1.5.2.6.3s.3.1.3.3-.1.9-.5 1.7-.9 1.1-1.2 1.2-.6.1-1 .1a10.2 10.2 0 0 1-4.6-1.3 13 13 0 0 1-4-3.5 10.9 10.9 0 0 1-2.3-4.3c-.2-.6-.2-1.1-.2-1.6 0-.5.1-1 .2-1.4.2-.4.5-1 1-1.6.4-.5 1-1 1.4-1.1.4-.1.8-.1 1.1-.1h.5c.2 0 .5 0 .7.5s.9 2.3 1 2.5c.2.4.4.5.7.5h.5c.1 0 .3 0 .5.4l.2.4c.1.2.2.4.2.5 0 .2 0 .3-.1.5l-.3.5c-.1.2-.2.4-.4.6l-.2.3.1.2c.2.3.6.8 1.1 1.3a9.4 9.4 0 0 0 3.3 2.2c.3.1.5.1.6.1s.4-.1.6-.4c.2-.3.9-1.1 1-1.3s.4-.3.6-.2l2.1 1c.2.1.3.2.4.3l.2.4c0 .1 0 .3-.1.5-.2.9-.7 1.5-1 1.8-.2.2-.4.2-.6.3z"
+              />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- Sidebar -->
+        <aside class="sidebar" aria-label="Barre latérale">
+          <section class="card">
+            <div class="card-body">
+              <h3>Récap de la journée</h3>
+              <div id="todayRecap" class="list empty">
+                Aucun élément pour aujourd'hui.
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-body">
+              <h3>Prochain évènement</h3>
+              <div id="nextEvent" class="list empty">
+                Aucun évènement à venir.
+              </div>
+            </div>
+          </section>
+
+          <!-- Sticky notes -->
+          <section class="card" id="notesCard">
+            <div class="card-body">
+              <div class="widget-head">
+                <h3>Sticky notes</h3>
+                <button id="addNoteBtn" class="btn tiny">+ Ajouter</button>
+              </div>
+
+              <!-- zone ajout rapide -->
+              <div class="note-add" id="noteAdd" hidden>
+                <textarea
+                  id="noteText"
+                  placeholder="Écris ta note… (Ctrl+Enter pour valider)"
+                ></textarea>
+                <div class="row">
+                  <div class="colors">
+                    <button
+                      type="button"
+                      data-color="yellow"
+                      class="swatch selected"
+                      title="Jaune"
+                    ></button>
+                    <button
+                      type="button"
+                      data-color="blue"
+                      class="swatch"
+                      title="Bleu"
+                    ></button>
+                    <button
+                      type="button"
+                      data-color="green"
+                      class="swatch"
+                      title="Vert"
+                    ></button>
+                    <button
+                      type="button"
+                      data-color="pink"
+                      class="swatch"
+                      title="Rose"
+                    ></button>
+                  </div>
+                  <div class="actions">
+                    <button id="cancelNote" class="btn">Annuler</button>
+                    <button id="saveNote" class="btn primary">Ajouter</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="notesGrid" class="notes-grid empty">
+                Aucune note pour le moment.
+              </div>
+            </div>
+          </section>
+
+          <!-- Streamdeck -->
+          <section class="card" id="deckCard">
+            <div class="card-body">
+              <div class="widget-head">
+                <h3>Raccourcis</h3>
+              </div>
+              <div id="deckGrid" class="deck-grid">
+                <!-- boutons rendus par JS -->
+              </div>
+            </div>
+          </section>
+        </aside>
+
+        <!-- Main -->
+        <main class="main" aria-label="Contenu principal">
+          <!-- Calendar -->
+          <section class="calendar card" aria-labelledby="agenda-title">
+            <div class="card-body">
+              <div class="cal-controls">
+                <div class="cal-left">
+                  <button
+                    id="prevBtn"
+                    class="btn navbtn"
+                    title="Semaine précédente"
+                  >
+                    ◀
+                  </button>
+                  <button id="todayBtn" class="btn navbtn">Aujourd’hui</button>
+                  <button
+                    id="nextBtn"
+                    class="btn navbtn"
+                    title="Semaine suivante"
+                  >
+                    ▶
+                  </button>
+                  <button class="btn" id="addEventBtn">
+                    + Ajouter un évènement
+                  </button>
+                </div>
+                <div class="date-label" id="dateLabel"></div>
+                <div
+                  class="view-switch"
+                  role="tablist"
+                  aria-label="Changer de vue"
+                >
+                  <button id="viewMonth">Mois</button>
+                  <button id="viewWeek" class="active">Semaine</button>
+                </div>
+              </div>
+
+              <div class="cal-head" id="calHead"></div>
+              <div class="cal-week-grid" id="calGrid"></div>
+            </div>
+          </section>
+
+          <!-- Kanban -->
+          <section class="kanban card" aria-labelledby="kanban-title">
+            <div class="card-body">
+              <div class="section-header">
+                <h3 id="kanban-title">Kanban</h3>
+                <div class="actions">
+                  <button id="addTaskBtn" class="btn">
+                    + Ajouter une tâche
+                  </button>
+                </div>
+              </div>
+
+              <div class="kanban-legend">
+                <span data-color="blue">Gestion</span>
+                <span data-color="orange">Dév / Code</span>
+                <span data-color="green">Rendez-vous</span>
+                <span data-color="pink">Divers</span>
+              </div>
+
+              <div class="board">
+                <div class="col" data-status="todo">
+                  <h4>À faire</h4>
+                  <div class="stack"></div>
+                </div>
+                <div class="col" data-status="doing">
+                  <h4>En cours</h4>
+                  <div class="stack"></div>
+                </div>
+                <div class="col" data-status="waiting">
+                  <h4>En attente</h4>
+                  <div class="stack"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Modale évènement -->
+    <div class="overlay" id="eventOverlay" aria-hidden="true">
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="eventTitle"
+      >
+        <header id="eventTitle">Nouvel évènement</header>
+        <form id="eventForm">
+          <div class="body">
+            <div class="field">
+              <label for="evTitle">Titre</label>
+              <input
+                id="evTitle"
+                name="title"
+                placeholder="Titre de l’évènement"
+                required
+              />
+            </div>
+            <div class="field two">
+              <div>
+                <label for="evDate">Date</label>
+                <input id="evDate" type="date" name="date" required />
+              </div>
+              <div>
+                <label for="evColor">Couleur</label>
+                <select id="evColor" name="color">
+                  <option value="green">Rendez-vous (vert)</option>
+                  <option value="blue">Gestion (bleu)</option>
+                  <option value="orange">Dév / Code (orange)</option>
+                  <option value="pink">Divers (rose)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field two">
+              <div>
+                <label for="evStart">Début</label>
+                <input id="evStart" type="time" name="start" />
+              </div>
+              <div>
+                <label for="evEnd">Fin</label>
+                <input id="evEnd" type="time" name="end" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="evDesc">Description</label>
+              <textarea id="evDesc" name="desc" placeholder="Notes…"></textarea>
+            </div>
+          </div>
+          <footer>
+            <button type="button" class="btn" id="cancelEvent">Annuler</button>
+            <button type="submit" class="btn primary">Enregistrer</button>
+          </footer>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modale tâche -->
+    <div class="overlay" id="taskOverlay" aria-hidden="true">
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="taskTitle"
+      >
+        <header id="taskTitle">Nouvelle tâche</header>
+        <form id="taskForm">
+          <div class="body">
+            <div class="field">
+              <label for="tkTitle">Titre</label>
+              <input
+                id="tkTitle"
+                name="title"
+                placeholder="Titre de la tâche"
+                required
+              />
+            </div>
+            <div class="field two">
+              <div>
+                <label for="tkStatus">Statut</label>
+                <select id="tkStatus" name="status">
+                  <option value="todo">À faire</option>
+                  <option value="doing">En cours</option>
+                  <option value="waiting">En attente</option>
+                </select>
+              </div>
+              <div>
+                <label for="tkDue">Échéance</label>
+                <input id="tkDue" type="date" name="due" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="tkColor">Catégorie (couleur)</label>
+              <select id="tkColor" name="color">
+                <option value="blue">Gestion (bleu)</option>
+                <option value="orange">Dév / Code (orange)</option>
+                <option value="green">Rendez-vous (vert)</option>
+                <option value="pink">Divers (rose)</option>
+              </select>
+            </div>
+          </div>
+          <footer>
+            <button type="button" class="btn" id="cancelTask">Annuler</button>
+            <button type="submit" class="btn primary">Ajouter</button>
+          </footer>
+        </form>
+      </div>
+    </div>
+
+    <script src="./asset/scripts/app.js"></script>
+  </body>
+</html>

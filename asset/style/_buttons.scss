@@ -1,0 +1,23 @@
+.btn,
+.navbtn {
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+  background: #23263a;
+  color: #e7e9f5;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: filter 0.15s, transform 0.15s;
+}
+.btn:hover {
+  filter: brightness(1.1);
+}
+.btn.primary {
+  background: #5b7cfa;
+}
+.btn.danger {
+  background: #ff6b6b;
+}
+.navbtn {
+  background: #171a2b;
+}
